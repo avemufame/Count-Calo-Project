@@ -227,6 +227,11 @@ function FitnessNutritionTracker() {
 
 
         {/* ================= CARD 2 ================= */}
+
+       
+
+
+        {/*
         <Card 
           shadow="sm" p="lg" radius="md" withBorder 
           style={{ width: 360, minHeight: 560, backgroundColor: cardBgColor, borderColor: cardBorderColor, color: 'inherit' }}
@@ -265,7 +270,7 @@ function FitnessNutritionTracker() {
           </Popover>
           
           
-          {/* Log Burns Toggle Button */}
+          // Log Burns Toggle Button 
           <Button
             size="xs"
             compact
@@ -341,6 +346,8 @@ function FitnessNutritionTracker() {
             </Group>
           </Box>
         </Card>
+        */}
+        
 
        
 

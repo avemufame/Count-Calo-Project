@@ -15,7 +15,54 @@ export default function MealLogger({ cardBgColor, cardBorderColor, selectedMeal,
           shadow="sm" p="lg" radius="md" withBorder 
           style={{ width: 360, minHeight: 560, backgroundColor: cardBgColor, borderColor: cardBorderColor, color: 'inherit' }}
         >
+          <Group position="apart" align="center" mb="xs" noWrap>
           <Title order={4} mb="xs">2. Meals Logger</Title>
+
+          <Popover
+          opened={opened1}
+          onChange={setOpened1}
+          position="bottom-start"
+          shadow="md"
+          >
+            <Popover.Target>
+            <Button
+            size="xs"
+            compact
+            px={6}
+            onClick={() => setOpened1((o) => !o)}
+            >
+            {value
+              ? value.toLocaleDateString('en-GB', {
+                  day: '2-digit',
+                  month: 'short',
+                })
+              : 'Date'}
+          </Button>
+          </Popover.Target>
+
+            <Popover.Dropdown>
+              <DatePicker value={value} 
+              onChange={handleDateChange} 
+              defaultDate={new Date()} 
+              />
+            </Popover.Dropdown>
+          </Popover>
+          
+          
+          {/* Log Burns Toggle Button */}
+          <Button
+            size="xs"
+            compact
+            
+            color={logBurn === 'meal' ? 'orange' : 'blue'}
+            px={6}
+            onClick={() => setLogBurn(logBurn === 'meal' ? 'burn' : 'meal')}
+          >
+            {logBurn === 'meal' ? 'Log burns' : 'Log meals'}
+          </Button>
+          </Group>
+        
+
           <Text size="xs" c="dimmed" mb="md">Add or remove entries to correct mistakes</Text>
 
           <Group justify="space-between" mb="sm" gap="xs">
